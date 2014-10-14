@@ -1,5 +1,26 @@
-You can integrate `ghr` with CI-as-a-Service to release your project after test passed. This page show how to integrate `ghr` with them. Here, we will cover 3 services:
+You can integrate `ghr` with CI-as-a-Service to release your project after test passed. This page shows how to integrate `ghr` with them. Here, we will cover 3 services:
 
 - [Wercker](http://wercker.com/)
 - [TravisCI](https://travis-ci.org/)
 - [Drone.io](https://drone.io/)
+
+We assume that you want to provide latest build binaries as Pre-release to your user continuously when new commits are pushed or merged into master. To do this, we use `--replace` option to replace binary in every-time. 
+
+## Wercker 
+
+We provide Wercker step for `ghr` ([tcnksm/wercker-step-ghr](https://github.com/tcnksm/wercker-step-ghr)), so you just add it on your `wercker.yml` file **deploy** section:
+
+```yaml
+steps:
+   - tcnksm/ghr:
+     token: $GITHUB_TOKEN
+     input: dist
+     version: v0.1.0         # Relase tag default is `pre-release`
+     pre_release: true       # Relase as pre-release default is false
+     replace: true           # Replace artifacts if it's already upladed
+```
+
+Here, `input` is directory where your artifacts you want to upload are in and it would be in `${WERCKER_OUTPUT_DIR}` passed from build step. You need to set `GITHUB_TOKEN` from Wercker setting tabs.
+
+We have complete sample scripts for this, see [tcnksm-sample/wercker-golang](https://github.com/tcnksm-sample/wercker-golang). 
+ 
