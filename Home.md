@@ -1,6 +1,4 @@
-# Welcome to the ghr wiki!
-
-This page provides more detail documents to use `ghr`
+This Wiki page provides more detail documents to use `ghr`
 
 ## Contents
 
