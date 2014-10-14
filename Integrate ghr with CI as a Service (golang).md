@@ -8,14 +8,13 @@ We assume that you want to provide latest build binaries as Pre-release to your 
 
 ## Wercker 
 
-We provide Wercker step for `ghr` ([tcnksm/wercker-step-ghr](https://github.com/tcnksm/wercker-step-ghr)), so you just add it on your `wercker.yml` file **deploy** section:
+We provide Wercker step for `ghr` ([tcnksm/wercker-step-ghr](https://github.com/tcnksm/wercker-step-ghr)), so you just add it on your `wercker.yml` file **deploy** section. Here, we assume you want to release it with `pre-release` tag and replace artifacts every-time if it exits. 
 
 ```yaml
 steps:
    - tcnksm/ghr:
      token: $GITHUB_TOKEN
      input: dist
-     version: v0.1.0         # Relase tag default is `pre-release`
      pre_release: true       # Relase as pre-release default is false
      replace: true           # Replace artifacts if it's already upladed
 ```
@@ -26,7 +25,7 @@ We have complete sample scripts for this, see [tcnksm-sample/wercker-golang](htt
 
 ## TravisCI
 
-Here, we assume your artifacts you want to release on Github are generated in `dist` directory in other step. You just add below in your `.travis.yml` file:
+Here, we assume your artifacts you want to release on Github are generated in `dist` directory in other step and release it with `pre-release` tag . You just add below in your `.travis.yml` file:
 
 ```yaml
 ...
@@ -36,6 +35,8 @@ before_install:
 after_success:
   - ghr --username tcnksm-sample --token $GITHUB_TOKEN --replace --prerelease --debug pre-release dist/
 ```
+
+You need to set `GITHUB_TOKEN` in environmental variables on TravisCI's settings tab. 
  
 We have complete sample scripts for this, see [tcnksm-sample/wercker-travis](https://github.com/tcnksm-sample/travis-golang). 
 
