@@ -8,7 +8,7 @@ We assume that you want to provide latest build binaries as Pre-release to your 
 
 ## Wercker 
 
-We provide Wercker step for `ghr` ([tcnksm/wercker-step-ghr](https://github.com/tcnksm/wercker-step-ghr)), so you just add it on your `wercker.yml` file **deploy** section. Here, we assume you want to release it with `pre-release` tag and replace artifacts every-time if it exits. 
+We provide Wercker step for `ghr` ([tcnksm/wercker-step-ghr](https://github.com/tcnksm/wercker-step-ghr)), so you just add it on your `wercker.yml` file **deploy** section. Here, we assume you want to release all artifacts with `pre-release` tag and replace them every-time if it exits. 
 
 ```yaml
 steps:
@@ -25,7 +25,7 @@ We have complete sample scripts for this, see [tcnksm-sample/wercker-golang](htt
 
 ## TravisCI
 
-Here, we assume your artifacts you want to release on Github are generated in `dist` directory in other step and release it with `pre-release` tag and replace artifacts every-time if it exits. You just add below in your `.travis.yml` file:
+Here, we assume your artifacts you want to release on Github are generated in `dist` directory in other step and release them with `pre-release` tag and replace every-time if it exits. You just add below in your `.travis.yml` file:
 
 ```yaml
 ...
@@ -43,7 +43,7 @@ We have complete sample scripts for this, see [tcnksm-sample/wercker-travis](htt
 
 ## Drone.io
 
-Here, we assume your artifacts you want to release on Github are generated in `dist` directory in other step and release it with `pre-release` tag and replace artifacts every-time if it exits. You just paste below code on commands in drone.io from settings tab and set GITHUB_TOKEN on Environmental Variables:
+Here, we assume your artifacts you want to release on Github are generated in `dist` directory in other step and release them with `pre-release` tag and replace every-time if it exits. You just paste below code on commands in drone.io from settings tab and set GITHUB_TOKEN on Environmental Variables:
 
 ```bash
 go get github.com/tcnksm/ghr
