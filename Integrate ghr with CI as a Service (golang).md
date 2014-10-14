@@ -23,4 +23,23 @@ steps:
 Here, `input` is directory where your artifacts you want to upload are in and it would be in `${WERCKER_OUTPUT_DIR}` passed from build step. You need to set `GITHUB_TOKEN` from Wercker setting tabs.
 
 We have complete sample scripts for this, see [tcnksm-sample/wercker-golang](https://github.com/tcnksm-sample/wercker-golang). 
+
+## TravisCI
+
+Here, we assume your artifacts you want to release on Github are generated in `dist` directory in other step. You just add below in your `.travis.yml` file:
+
+```yaml
+...
+before_install:
+  - go get github.com/tcnksm/ghr
+...
+after_success:
+  - ghr --username tcnksm-sample --token $GITHUB_TOKEN --replace --prerelease --debug pre-release dist/
+```
  
+We have complete sample scripts for this, see [tcnksm-sample/wercker-travis](https://github.com/tcnksm-sample/travis-golang). 
+
+
+## Drone.io
+
+We have complete sample scripts for this, see [tcnksm-sample/drone-golang](https://github.com/tcnksm-sample/drone-golang). 
