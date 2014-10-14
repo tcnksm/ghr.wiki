@@ -25,7 +25,7 @@ We have complete sample scripts for this, see [tcnksm-sample/wercker-golang](htt
 
 ## TravisCI
 
-Here, we assume your artifacts you want to release on Github are generated in `dist` directory in other step and release it with `pre-release` tag . You just add below in your `.travis.yml` file:
+Here, we assume your artifacts you want to release on Github are generated in `dist` directory in other step and release it with `pre-release` tag and replace artifacts every-time if it exits. You just add below in your `.travis.yml` file:
 
 ```yaml
 ...
@@ -42,5 +42,17 @@ We have complete sample scripts for this, see [tcnksm-sample/wercker-travis](htt
 
 
 ## Drone.io
+
+Here, we assume your artifacts you want to release on Github are generated in `dist` directory in other step and release it with `pre-release` tag and replace artifacts every-time if it exits. You just paste below code on commands in drone.io from settings tab and set GITHUB_TOKEN on Environmental Variables:
+
+```bash
+go get github.com/tcnksm/ghr
+ghr --username tcnksm-sample \
+       --token $GITHUB_TOKEN \
+       --replace \
+       --prerelease \
+       --debug \
+       pre-release dist/
+```
 
 We have complete sample scripts for this, see [tcnksm-sample/drone-golang](https://github.com/tcnksm-sample/drone-golang). 
