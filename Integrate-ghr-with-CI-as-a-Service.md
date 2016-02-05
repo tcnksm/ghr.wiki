@@ -38,7 +38,7 @@ after_success:
 
 You need to set `GITHUB_TOKEN` in environmental variables on TravisCI's settings tab. 
  
-We have complete sample scripts for this, see [tcnksm-sample/wercker-travis](https://github.com/tcnksm-sample/travis-golang). 
+We have complete sample scripts for this, see [tcnksm-sample/travis-golang](https://github.com/tcnksm-sample/travis-golang). 
 
 
 ## Drone.io
