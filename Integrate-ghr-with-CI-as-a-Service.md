@@ -1,8 +1,9 @@
-You can integrate `ghr` with CI-as-a-Service to release your project after test passed. This page shows how to integrate `ghr` with them. Here, we will cover 3 services:
+You can integrate `ghr` with CI-as-a-Service to release your project after test passed. This page shows how to integrate `ghr` with them. Here, we will cover 4 services:
 
 - [Wercker](http://wercker.com/)
 - [TravisCI](https://travis-ci.org/)
 - [Drone.io](https://drone.io/)
+- [CircleCI](https://circleci.com/)
 
 We assume that you want to provide latest build binaries as Pre-release to your user continuously when new commits are pushed or merged into master. To do this, we use `--replace` option to replace binary in every-time. 
 
@@ -56,3 +57,22 @@ ghr --username tcnksm-sample \
 ```
 
 We have complete sample scripts for this, see [tcnksm-sample/drone-golang](https://github.com/tcnksm-sample/drone-golang). 
+
+## CircleCI
+
+Here, we assume your artifacts you want to release on Github are generated in `dist` directory in other step and release them with `pre-release` tag and replace every-time if it exits. You just add below in your `circle.yml` file:
+
+```yaml
+...
+dependencies:
+  pre:
+    - go get github.com/tcnksm/ghr
+...
+deployment:
+  release:
+    branch: master
+    commands:
+      - ghr --username tcnksm-sample --token $GITHUB_TOKEN --replace --prerelease --debug pre-release dist/
+```
+
+You need to set `GITHUB_TOKEN` in environmental variables on CircleCI's settings tab. 
